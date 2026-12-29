@@ -26,25 +26,33 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <h1>Blog</h1>
 <p class="muted">Write-ups of projects from my work: evidence fetchers, validators, framework mapping, and the tools I build along the way. Client names and system details are left out.</p>
 <ul class="posts">
-  <li><div class="row"><a href="../blog/vulnerability-reports-from-the-api.html">Vulnerability evidence straight from the scanner</a><span class="mins">3 min</span></div>
+  <li><div class="row"><a href="../blog/two-sources-of-truth.html">One control, two sources of truth</a><span class="mins"><time datetime="2026-12-29">Dec 29, 2026</time> · 2 min</span></div>
+    <p class="dek">Proving network restriction from both the AWS API and Terraform state, and why the disagreement between them was the most useful finding.</p></li>
+  <li><div class="row"><a href="../blog/no-write-api.html">Updating a system that has no write API</a><span class="mins"><time datetime="2026-12-29">Dec 29, 2026</time> · 2 min</span></div>
+    <p class="dek">A small tool that fills in Microsoft Purview Compliance Manager's import workbook from Paramify, and leaves the risky steps to a person.</p></li>
+  <li><div class="row"><a href="../blog/teaching-grc-in-japanese.html">Teaching GRC engineering in Japanese, from zero</a><span class="mins"><time datetime="2026-12-29">Dec 29, 2026</time> · 2 min</span></div>
+    <p class="dek">A seven-day lab for people who have never heard the word GRC, built around a fictional startup and one insecure S3 bucket.</p></li>
+  <li><div class="row"><a href="../blog/small-validators.html">Small validators age better</a><span class="mins"><time datetime="2026-12-29">Dec 29, 2026</time> · 2 min</span></div>
+    <p class="dek">The rules I follow for evidence validators: one check each, short enough to read, and never mixed with attestations.</p></li>
+  <li><div class="row"><a href="../blog/vulnerability-reports-from-the-api.html">Vulnerability evidence straight from the scanner</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 3 min</span></div>
     <p class="dek">Replacing hand-exported scan files with fetchers that pull the report from the SentinelOne, Tenable, and Wiz APIs.</p></li>
-  <li><div class="row"><a href="../blog/no-detectors-is-still-evidence.html">When “no detectors” is still valid evidence</a><span class="mins">3 min</span></div>
+  <li><div class="row"><a href="../blog/no-detectors-is-still-evidence.html">When “no detectors” is still valid evidence</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 3 min</span></div>
     <p class="dek">My first fetcher in paramify-fetchers, and the question every fetcher has to answer: what does an empty result mean?</p></li>
-  <li><div class="row"><a href="../blog/client-calls-into-tickets.html">Turning client calls into tickets, with a person in the loop</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/client-calls-into-tickets.html">Turning client calls into tickets, with a person in the loop</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">Scheduled Claude skills that pull bug reports and feature requests out of recorded client calls, and why the first version had too much autonomy.</p></li>
-  <li><div class="row"><a href="../blog/validators-before-the-fetcher.html">Writing the validators before the fetcher</a><span class="mins">3 min</span></div>
+  <li><div class="row"><a href="../blog/validators-before-the-fetcher.html">Writing the validators before the fetcher</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 3 min</span></div>
     <p class="dek">How I scoped a Google Workspace evidence fetcher for FedRAMP 20x by starting from the 23 checks it had to pass.</p></li>
-  <li><div class="row"><a href="../blog/cmmc-one-objective-at-a-time.html">CMMC Level 2, one assessment objective at a time</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/cmmc-one-objective-at-a-time.html">CMMC Level 2, one assessment objective at a time</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">Building about 320 capabilities for a client on Microsoft 365 GCC High, and why the extra records were worth it.</p></li>
-  <li><div class="row"><a href="../blog/repeatable-client-onboarding.html">Turning client onboarding into a repeatable plan</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/repeatable-client-onboarding.html">Turning client onboarding into a repeatable plan</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">A three-tab workbook and a chain of Claude skills that answer the same three questions for every new FedRAMP 20x client.</p></li>
-  <li><div class="row"><a href="../blog/one-set-of-controls-three-frameworks.html">One set of controls, three frameworks</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/one-set-of-controls-three-frameworks.html">One set of controls, three frameworks</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">Mapping NIST CSF 2.0, Japan's ISMAP, and FedRAMP's new identifiers onto capabilities that already exist.</p></li>
-  <li><div class="row"><a href="../blog/scanner-exports-that-import-cleanly.html">Notes from making scanner exports import cleanly</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/scanner-exports-that-import-cleanly.html">Notes from making scanner exports import cleanly</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">What I found building intake presets for Fortify, Qualys, Grype, and SentinelOne.</p></li>
-  <li><div class="row"><a href="../blog/fedramp-json-schemas.html">Working with FedRAMP's new JSON schemas</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/fedramp-json-schemas.html">Working with FedRAMP's new JSON schemas</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">Fitting change requests into the Significant Change Notification schema, and building a viewer for Security Decision Records.</p></li>
-  <li><div class="row"><a href="../blog/a-knowledge-base-that-audits-itself.html">A knowledge base that audits itself</a><span class="mins">2 min</span></div>
+  <li><div class="row"><a href="../blog/a-knowledge-base-that-audits-itself.html">A knowledge base that audits itself</a><span class="mins"><time datetime="2026-10-07">Oct 7, 2026</time> · 2 min</span></div>
     <p class="dek">Building internal tools on the Claude API, and the guardrails I put around them.</p></li>
 </ul>
 </div>

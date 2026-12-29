@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teaching GRC engineering in Japanese, from zero | Bruce Weygandt</title>
+<meta name="description" content="A seven-day lab for people who have never heard the word GRC, built around a fictional startup and one insecure S3 bucket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('bw-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="name" href="../index.html">Bruce Weygandt</a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../about.html">About</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button></nav>
+</div></header>
+<main>
+<div class="wrap"><article>
+<a class="back" href="../blog/index.html">All posts</a>
+<h1>Teaching GRC engineering in Japanese, from zero</h1>
+<p class="meta"><time datetime="2026-12-29">December 29, 2026</time>. Teaching, Terraform, Japanese. 2 min read.</p>
+<p class="dek-lead">A seven-day lab for people who have never heard the word GRC, built around a fictional startup and one insecure S3 bucket.</p>
+
+<p>In October I taught an introductory GRC class in Japanese to a group of beginner cybersecurity students. The questions were good, but slides only go so far. You don't really understand GRC engineering until you've fixed a misconfiguration and then had to prove you fixed it.</p>
+<p>So I built a hands-on lab to go with the class: the Sakura Note lab, written entirely in Japanese and published as a public repo.</p>
+<h2>Who it's for</h2>
+<p>People who have never touched GRC or Terraform. It takes 30 to 60 minutes a day for seven days, stays within free tiers, and only needs a real AWS account on Day 6.</p>
+<p>Students play a GRC engineer at a fictional startup, Sakura Note, whose S3 setup has problems. By the end they have a risk register, a control mapping table, fixed Terraform code, automated check results as evidence, and an audit report.</p>
+<h2>The week</h2>
+<ul>
+<li><strong>Day 1:</strong> set up and run the first automated check</li>
+<li><strong>Day 2:</strong> write the risks down</li>
+<li><strong>Day 3:</strong> decide the rules, and create an AWS account for later</li>
+<li><strong>Day 4:</strong> fix the code: required tags (CM-6), public access block (AC-3), versioning (CP-9), encryption (SC-28)</li>
+<li><strong>Day 5:</strong> save before-and-after evidence and learn to read it</li>
+<li><strong>Day 6:</strong> compare the code against a real AWS environment</li>
+<li><strong>Day 7:</strong> write the audit report and give a three-minute presentation</li>
+</ul>
+<h2>Vocabulary was the real barrier</h2>
+<p>For beginners, the vocabulary is as big a hurdle as the technical steps. Many GRC terms are katakana loanwords or English acronyms that mean little to someone new. So every new term gets a short "word memo" box where it first appears, explained in plain Japanese, plus a glossary at the end.</p>
+<h2>Plan for the person who gets stuck</h2>
+<p>Not everyone manages to create an AWS account. Day 6 has a second path for them, so nobody drops out of the week over account setup. There's also a list of common errors and how to fix them.</p>
+<h2>End the way the real job ends</h2>
+<p>Day 7 includes the questions an auditor would ask. Students have to explain what they changed, why, and how their evidence proves it. That's the part of the job I spend the most time on with clients, and it's the hardest thing to teach with slides.</p>
+<p>Teaching it also made me better at it. Explaining why a control exists, in simple words, in my other native language, is a good test of whether I really understand it. The lab is on GitHub: <a href="https://github.com/bruceweygandt/sakura-note-grc-lab" target="_blank" rel="noopener">sakura-note-grc-lab</a>.</p>
+
+<nav class="pn" aria-label="More posts"><a class="prev" href="../blog/no-write-api.html"><small>Previous</small><strong>Updating a system that has no write API</strong></a><a class="next" href="../blog/small-validators.html"><small>Next</small><strong>Small validators age better</strong></a></nav>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 Bruce Weygandt</span>
+  <a href="mailto:bruce.weyg@gmail.com">email</a>
+  <a href="https://linkedin.com/in/bruce-weygandt" target="_blank" rel="noopener">linkedin</a>
+</div></footer>
+<script>(function(){
+var root=document.documentElement, btns=document.querySelectorAll('.theme-toggle');
+function sync(){var dark=root.getAttribute('data-theme')==='dark';
+  btns.forEach(function(b){b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',dark?'true':'false');});}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',next);try{localStorage.setItem('bw-theme',next)}catch(e){}sync();});});
+sync();})();</script>
+
+</body>
+</html>

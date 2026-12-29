@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Small validators age better | Bruce Weygandt</title>
+<meta name="description" content="The rules I follow for evidence validators: one check each, short enough to read, and never mixed with attestations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('bw-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="name" href="../index.html">Bruce Weygandt</a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../about.html">About</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button></nav>
+</div></header>
+<main>
+<div class="wrap"><article>
+<a class="back" href="../blog/index.html">All posts</a>
+<h1>Small validators age better</h1>
+<p class="meta"><time datetime="2026-12-29">December 29, 2026</time>. FedRAMP 20x, Validators, Evidence design. 2 min read.</p>
+<p class="dek-lead">The rules I follow for evidence validators: one check each, short enough to read, and never mixed with attestations.</p>
+
+<p>A validator is a regex over JSON evidence with a pass rule. It's tempting to make one validator check several things at once. When it fails, you can't tell which part broke. When it passes, it's hard to explain to an assessor exactly what it proved.</p>
+<p>These are the rules I follow now.</p>
+<h2>1. One check per validator</h2>
+<figure><pre class="code"><code># Before: three claims in one pattern
+"status":\s*"complete"[\s\S]*"mfa_enforced":\s*true[\s\S]*"admins_without_mfa":\s*0
+
+# After: three validators, three clear results
+"status":\s*"complete"
+"mfa_enforced":\s*true
+"admins_without_mfa":\s*0</code></pre><figcaption>The combined pattern also depends on field order. The split version doesn't.</figcaption></figure>
+<p>When the third check fails, the result says so directly. Nobody has to take a long regex apart to find out why.</p>
+<h2>2. Short enough to read at a glance</h2>
+<p>I keep each regex under 150 characters. If a check needs more than that, it usually means the fetcher should produce a better summary field, so the validator can stay simple.</p>
+<h2>3. Empty evidence must never pass</h2>
+<p>A regex that checks for "zero violations" passes happily on a run that collected nothing. So every evidence set starts with two validators: the collection succeeded, and at least one item was evaluated. Nothing else counts until those pass.</p>
+<h2>4. Test the failures, not just the pass</h2>
+<p>In my Terraform compliance project, each validator has three test cases: compliant evidence that must pass, violating evidence that must fail, and evidence with a renamed field that must also fail. That last one catches the quiet break, when an API changes a field name and the check keeps passing.</p>
+<h2>5. Say what it doesn't prove</h2>
+<p>Every validator comes with a short statement of what it proves and what it doesn't. A check that MFA is enforced doesn't prove which second factor people use. Writing that down keeps the evidence honest in front of an assessor.</p>
+<h2>6. Keep attestations separate</h2>
+<p>Some requirements can't be proven by an API, like a signed policy or a training record. Those get attestation validators in their own evidence set, never mixed with automated checks. When I find a mixed set, the attestations move into a new attestation-only set. That way an automated pass always means a machine actually checked it.</p>
+<h2>Why it matters at scale</h2>
+<p>Some evidence sets hold thousands of artifacts. Small checks are fast to run, easy to review, and easy to reuse from one client to the next. I also added these rules to the Claude skill our team uses to draft validators, so new drafts follow them by default instead of relying on memory.</p>
+
+<nav class="pn" aria-label="More posts"><a class="prev" href="../blog/teaching-grc-in-japanese.html"><small>Previous</small><strong>Teaching GRC engineering in Japanese, from zero</strong></a><a class="next" href="../blog/vulnerability-reports-from-the-api.html"><small>Next</small><strong>Vulnerability evidence straight from the scanner</strong></a></nav>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 Bruce Weygandt</span>
+  <a href="mailto:bruce.weyg@gmail.com">email</a>
+  <a href="https://linkedin.com/in/bruce-weygandt" target="_blank" rel="noopener">linkedin</a>
+</div></footer>
+<script>(function(){
+var root=document.documentElement, btns=document.querySelectorAll('.theme-toggle');
+function sync(){var dark=root.getAttribute('data-theme')==='dark';
+  btns.forEach(function(b){b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',dark?'true':'false');});}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',next);try{localStorage.setItem('bw-theme',next)}catch(e){}sync();});});
+sync();})();</script>
+
+</body>
+</html>

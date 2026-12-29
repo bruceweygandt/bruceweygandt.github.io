@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One control, two sources of truth | Bruce Weygandt</title>
+<meta name="description" content="Proving network restriction from both the AWS API and Terraform state, and why the disagreement between them was the most useful finding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('bw-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="name" href="../index.html">Bruce Weygandt</a>
+  <nav aria-label="Site"><a href="../index.html">Home</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../about.html">About</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button></nav>
+</div></header>
+<main>
+<div class="wrap"><article>
+<a class="back" href="../blog/index.html">All posts</a>
+<h1>One control, two sources of truth</h1>
+<p class="meta"><time datetime="2026-12-29">December 29, 2026</time>. Terraform, AWS, Evidence fetchers. 2 min read.</p>
+<p class="dek-lead">Proving network restriction from both the AWS API and Terraform state, and why the disagreement between them was the most useful finding.</p>
+
+<p>For a cloud security class project I rebuilt a three-tier web app on AWS entirely in Terraform. The brief stopped at the infrastructure. I added the part I do at work: evidence that the security controls actually hold, collected the same way I would for a FedRAMP 20x client.</p>
+<h2>The control</h2>
+<p>I picked one indicator and went deep: KSI-CNA-RNT, restricting network traffic. Traffic in and out of the system should be limited to what it actually needs. In AWS, that lives in security groups.</p>
+<h2>Two fetchers, one set of validators</h2>
+<p>One fetcher reads the security groups from the EC2 API with a read-only identity. That's what is actually enforced. The other reads Terraform state. That's what was declared in code. Both write the same summary fields, so one set of six validators can read either source.</p>
+<figure><pre class="code"><code>{
+  "source": "terraform_state",
+  "results": {
+    "summary": {
+      "groups_total": 5,
+      "world_open_admin_port_rules": 0,
+      "world_open_db_port_rules": 0,
+      "world_open_disallowed_rules": 0,
+      "unrestricted_egress_groups": 0
+    }
+  }
+}</code></pre><figcaption>Both fetchers produce this same summary, so the validators don't care which source they're reading.</figcaption></figure>
+<h2>Where the two sources disagreed</h2>
+<p>The first run failed. Every security group, including the database's, allowed all outbound traffic to anywhere.</p>
+<p>The more interesting result was a count. AWS reported five security groups. Terraform knew about three. The missing two were default security groups that no code controlled. An audit that only read Terraform would never have seen them.</p>
+<h2>Fix it in code, prove it with the same checks</h2>
+<p>One reviewed plan fixed it: two to add, three to change, nothing destroyed. The load balancer now only sends port 80 to the app subnets. The app tier only reaches out on 443 and to the database on 3306. The database starts no outbound connections at all. The two default groups have no rules and are now under Terraform.</p>
+<p>Then I ran the same fetchers again. Zero of five groups with unrestricted egress, on both sources, and all six validators passing. The before and after came from the same automation, which is what makes the fix believable.</p>
+<h2>State is a record, not proof</h2>
+<p>Terraform state tells you what Terraform thinks exists. The API tells you what is running. Each is weaker on its own. When they agree, that's strong evidence. When they don't, that's a finding.</p>
+<p>State also needs care. It can hold passwords and keys, so the Terraform fetcher copies out only security group attributes, and a test plants a fake secret in a state file to confirm it never reaches the evidence. Each evidence file also records the state's hash, serial and lineage, so an assessor can tie it to one specific apply.</p>
+<h2>Validators that can't pass by accident</h2>
+<p>Every validator has three tests: compliant evidence must pass, violating evidence must fail, and evidence with a renamed field must also fail instead of passing silently. One validator only checks that at least one group was evaluated, so empty evidence can't pass either.</p>
+<p>The code and the full write-up are in the <a href="https://github.com/bruceweygandt/Terraform-Compliance-as-Code-Project" target="_blank" rel="noopener">Terraform-Compliance-as-Code-Project</a> repo.</p>
+
+<nav class="pn" aria-label="More posts"><a class="next" href="../blog/no-write-api.html"><small>Next</small><strong>Updating a system that has no write API</strong></a></nav>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>© 2026 Bruce Weygandt</span>
+  <a href="mailto:bruce.weyg@gmail.com">email</a>
+  <a href="https://linkedin.com/in/bruce-weygandt" target="_blank" rel="noopener">linkedin</a>
+</div></footer>
+<script>(function(){
+var root=document.documentElement, btns=document.querySelectorAll('.theme-toggle');
+function sync(){var dark=root.getAttribute('data-theme')==='dark';
+  btns.forEach(function(b){b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',dark?'true':'false');});}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',next);try{localStorage.setItem('bw-theme',next)}catch(e){}sync();});});
+sync();})();</script>
+
+</body>
+</html>
